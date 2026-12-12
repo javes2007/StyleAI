@@ -44,12 +44,16 @@ function setUser(u) {
   user = u; $('#btnEntrar').hidden = !!u; $('#btnPerfil').hidden = !u;
   if (u) { const p = perfil(); if (p.tema) tema(p.tema); $('#ciudad').value = p.ciudad || ''; ver('asesor'); } else ver('inicio');
 }
-document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
-  modo = t.dataset.modo; const reg = modo === 'registro';
-  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
+$('#btnCambiarModo').onclick = () => {
+  modo = modo === 'login' ? 'registro' : 'login';
+  const reg = modo === 'registro';
   $('#rowNombre').hidden = $('#rowAcepto').hidden = !reg;
-  $('#btnAuth').textContent = reg ? 'Crear cuenta' : 'Iniciar sesión';
-});
+  $('#clave').autocomplete = reg ? 'new-password' : 'current-password';
+  $('#btnAuth').textContent = reg ? 'Crear mi cuenta' : 'Iniciar sesión';
+  $('#btnCambiarModo').textContent = reg ? '¿Ya tienes cuenta? Inicia sesión' : '¿Primera vez aquí? Regístrate';
+  $('#btnOlvide').hidden = reg;
+  msg($('#msgAuth'), '');
+};
 $('#formAuth').onsubmit = async e => {
   e.preventDefault();
   const m = $('#msgAuth'), c = $('#correo').value.trim(), k = $('#clave').value, n = $('#nombre').value.trim(), reg = modo === 'registro';
