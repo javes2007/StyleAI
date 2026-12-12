@@ -1,14 +1,132 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#6d42d8"><title>Panel · StyleAI</title>
-<link rel="stylesheet" href="global.css"><link rel="stylesheet" href="admin.css"></head>
-<body><header class="top"><span class="logo">StyleAI<span>·</span>Panel</span><nav><button id="btnTema" class="icono" aria-label="Modo claro u oscuro">◐</button><button id="btnSalir" class="btn suave" hidden>Salir</button></nav></header>
-<main>
-<section id="vLogin" class="caja"><h2>Acceso del equipo</h2><p>Ingresa con tus credenciales para administrar StyleAI.</p><form id="fLogin">
-<label>Correo<input id="c" type="email" autocomplete="username" required></label>
-<label>Contraseña<span class="campo"><input id="k" type="password" autocomplete="current-password" required><button type="button" class="ojo" aria-label="Mostrar contraseña">👁</button></span></label>
-<label>Código de 6 dígitos (app autenticadora)<input id="o" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
-<p id="m" class="msg" role="alert"></p><button class="btn grande" type="submit">Entrar al panel</button></form></section>
-<section id="vPanel" class="caja ancha panel" hidden>
-<p>Hola, <b id="quien"></b> · rol: <b id="rol"></b></p>
-<div class="tabs" id="menu"></div><div id="cont"></div></section></main>
-<script src="config.js"></script><script src="admin.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#151126">
+<meta name="description" content="StyleAI: asesoría de imagen con inteligencia artificial. Descubre los colores, cortes y estilos que mejor te favorecen.">
+<title>StyleAI — Tu estilo, llevado a otro nivel</title>
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="global.css">
+</head>
+<body class="styleai">
+<header class="top style-top">
+  <a class="logo" href="#inicio" data-ir="inicio" data-mov="logo">style<span>ai</span><i>✳</i></a>
+  <nav class="main-nav" aria-label="Navegación principal">
+    <a href="#como-funciona" data-ir="inicio">Cómo funciona</a>
+    <a href="#beneficios" data-ir="inicio">Descubre tu estilo</a>
+    <button id="btnTema" class="icono" data-mov="tema" aria-label="Cambiar modo claro u oscuro">◐</button>
+    <button id="btnEntrar" class="btn btn-outline" data-ir="auth" data-mov="entrar">Iniciar sesión</button>
+    <button id="btnPerfil" class="btn btn-outline" data-ir="perfil" data-mov="perfil" hidden>Mi perfil</button>
+  </nav>
+</header>
+
+<main class="site-main">
+<section data-vista="inicio" id="inicio">
+  <div class="hero hero-stage">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="pulse-dot"></span> PERSONAL STYLE INTELLIGENCE</div>
+      <h1 data-mov="titulo">Tu imagen.<br><span>Tu nueva</span> dimensión.</h1>
+      <p data-mov="texto">Descubre los colores, cortes y estilos que conectan contigo. Una asesoría inteligente que entiende tu rostro, tu esencia y tu forma de vivir.</p>
+      <div class="hero-actions">
+        <button class="btn grande" data-ir="auth" data-mov="cta">Descubrir mi estilo <span>↗</span></button>
+        <a class="text-link" href="#como-funciona">Explorar experiencia <span>↓</span></a>
+      </div>
+      <div class="hero-proof"><div class="proof-avatars"><i>✦</i><i>✧</i><i>✳</i></div><span>Una experiencia creada alrededor de ti</span></div>
+    </div>
+    <div class="hero-art" aria-label="Composición abstracta 3D con portal luminoso">
+      <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+      <div class="portal-glow"></div>
+      <div class="portal-ring"><div class="portal-inner"><div class="portal-horizon"></div><div class="portal-sun"></div></div></div>
+      <div class="glass-float glass-float-top"><span class="mini-icon">✳</span><div><small>STYLE PROFILE</small><b>En sintonía contigo</b></div><span class="float-check">✓</span></div>
+      <div class="glass-float glass-float-bottom"><small>COLOR HARMONY</small><div class="mini-palette"><i></i><i></i><i></i><i></i><i></i></div><b>Tu paleta personal</b></div>
+      <div class="art-caption">A NEW WAY TO SEE YOU <span>— 01 / 04</span></div>
+    </div>
+    <div class="hero-index"><span>01</span><i></i><span>04</span></div>
+  </div>
+
+  <div class="metrics-strip" id="beneficios">
+    <div><strong>01</strong><span>Análisis de imagen<br>con IA</span></div>
+    <div><strong>02</strong><span>Colores que<br>te favorecen</span></div>
+    <div><strong>03</strong><span>Cortes y estilos<br>personalizados</span></div>
+    <div><strong>04</strong><span>Recomendaciones<br>según tu entorno</span></div>
+  </div>
+
+  <section class="experience-section" id="como-funciona">
+    <div class="section-heading">
+      <div><div class="eyebrow">THE STYLE JOURNEY</div><h2>Una experiencia.<br><span>Cuatro momentos.</span></h2></div>
+      <p>De tu primera foto a una visión más clara de tu estilo. La tecnología trabaja detrás; el resultado habla de ti.</p>
+    </div>
+    <div class="journey-line"><div class="journey-progress"></div></div>
+    <div class="journey-grid">
+      <article class="journey-card" data-mov="paso1"><span class="journey-number">01 / STRATEGY</span><div class="journey-symbol">◎</div><h3>Conócete</h3><p>Cuéntanos qué buscas y crea tu perfil personal.</p><span class="journey-arrow">↗</span></article>
+      <article class="journey-card" data-mov="paso2"><span class="journey-number">02 / DESIGN</span><div class="journey-symbol">✳</div><h3>Analiza</h3><p>La IA estudia tus rasgos, tono y armonía de color.</p><span class="journey-arrow">↗</span></article>
+      <article class="journey-card" data-mov="paso3"><span class="journey-number">03 / DEVELOP</span><div class="journey-symbol">◌</div><h3>Descubre</h3><p>Explora cortes, combinaciones y recomendaciones.</p><span class="journey-arrow">↗</span></article>
+      <article class="journey-card"><span class="journey-number">04 / LAUNCH</span><div class="journey-symbol">↗</div><h3>Exprésate</h3><p>Lleva tu estilo a tu día a día con más confianza.</p><span class="journey-arrow">↗</span></article>
+    </div>
+  </section>
+  <section class="closing-cta">
+    <div class="closing-orb"></div><div class="eyebrow">YOUR STYLE, REIMAGINED</div>
+    <h2>El siguiente capítulo<br>de tu imagen <span>empieza aquí.</span></h2>
+    <button class="btn grande" data-ir="auth">Crear mi cuenta gratis <span>↗</span></button>
+  </section>
+  <p class="site-note">Tu foto se procesa para generar recomendaciones y no se conserva como imagen en nuestros servidores. <a href="privacidad.html">Consulta nuestra política de privacidad.</a></p>
+</section>
+
+<section data-vista="auth" hidden class="caja auth-card">
+  <div class="eyebrow">WELCOME TO STYLEAI</div><h2>Tu estilo comienza aquí.</h2><p>Accede a tu espacio personal o crea una cuenta gratis.</p>
+  <div class="tabs" role="tablist"><button class="tab on" data-modo="login">Iniciar sesión</button><button class="tab" data-modo="registro">Crear cuenta</button></div>
+  <form id="formAuth" novalidate>
+    <label id="rowNombre" hidden>Nombre<input id="nombre" autocomplete="name" maxlength="80"></label>
+    <label>Correo electrónico<input type="email" id="correo" autocomplete="email" required></label>
+    <label>Contraseña<span class="campo"><input type="password" id="clave" autocomplete="current-password" minlength="8" required><button type="button" class="ojo" aria-label="Mostrar contraseña">👁</button></span></label>
+    <label class="check" id="rowAcepto" hidden><input type="checkbox" id="acepto"> Acepto la <a href="privacidad.html" target="_blank">política de privacidad</a></label>
+    <p id="msgAuth" class="msg" role="alert"></p>
+    <button class="btn grande" id="btnAuth">Iniciar sesión</button>
+    <button type="button" class="link" id="btnOlvide">Olvidé mi contraseña</button>
+  </form>
+  <div class="sep">o continúa con</div><div class="sociales"><button class="btn btn-outline" id="btnGoogle">Google</button><button class="btn btn-outline" id="btnFacebook">Facebook</button></div>
+  <button class="link" data-ir="inicio">← Volver al inicio</button>
+</section>
+
+<section data-vista="asesor" hidden class="caja ancha advisor-card">
+  <div class="eyebrow">YOUR PERSONAL STYLE LAB</div><h2>Tu asesoría de imagen</h2><p>Completa estos datos para recibir recomendaciones personalizadas.</p>
+  <form id="formAnalisis">
+    <label>Fotografía de cuerpo completo<input type="file" id="foto" accept="image/jpeg,image/png,image/webp" required></label>
+    <img id="preview" alt="Vista previa de tu foto" hidden>
+    <div class="form-grid">
+      <label>Soy<select id="genero" required><option value="">Elige una opción</option><option value="hombre">Hombre</option><option value="mujer">Mujer</option></select></label>
+      <label>Ciudad y país<input id="ciudad" placeholder="Montería, Colombia" required maxlength="80"></label>
+      <label class="full-field">¿Dónde vas a estar?<select id="lugar"><option>Día a día</option><option>Trabajo u oficina</option><option>Evento o fiesta</option><option>Playa o calor</option><option>Frío o montaña</option></select></label>
+    </div>
+    <label class="check"><input type="checkbox" id="pelo"> Analizar también mi tipo de cabello</label>
+    <p id="msgAn" class="msg" role="alert"></p><button class="btn grande" id="btnAn">Analizar mi imagen <span>↗</span></button>
+  </form><div id="resultado" hidden></div>
+</section>
+
+<section data-vista="perfil" hidden class="caja profile-card">
+  <div class="eyebrow">YOUR PERSONAL SPACE</div><h2>Mi perfil y estilo</h2>
+  <form id="formPerfil">
+    <label>Nombre<input id="pNombre" maxlength="60"></label><label>Ciudad por defecto<input id="pCiudad" maxlength="80"></label>
+    <label>Estilo que prefieres<select id="pEstilo"><option>Casual</option><option>Formal</option><option>Urbano</option><option>Deportivo</option><option>Elegante</option></select></label>
+    <label>Tema<select id="pTema"><option value="claro">Claro</option><option value="oscuro">Oscuro</option></select></label>
+    <button class="btn">Guardar cambios</button><button type="button" class="btn btn-outline" id="btnSalir">Cerrar sesión</button>
+  </form>
+  <h3>Escríbenos</h3><form id="formSol"><label>Tipo de solicitud<select id="sTipo"><option>Soporte</option><option>Sugerencia</option><option>Borrar mis datos</option></select></label>
+    <textarea id="sMsg" rows="3" maxlength="1000" placeholder="Cuéntanos qué necesitas" required></textarea><input id="sTrampa" tabindex="-1" autocomplete="off" class="trampa" aria-hidden="true">
+    <button class="btn btn-outline">Enviar solicitud</button><p id="msgSol" class="msg"></p>
+  </form>
+</section>
+</main>
+
+<footer class="site-footer"><a class="logo" href="#inicio" data-ir="inicio">style<span>ai</span><i>✳</i></a><span>Inteligencia para descubrir tu estilo.</span><a href="privacidad.html">Privacidad</a><a href="admin/">Administración</a></footer>
+<div id="cookies" class="cookies" hidden><p>Usamos cookies necesarias para tu sesión y preferencias. <a href="privacidad.html">Más información</a></p><button class="btn btn-outline" data-ck="min">Solo necesarias</button><button class="btn" data-ck="all">Aceptar todas</button></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="config.js"></script><script src="app.js"></script><script src="diseno.js"></script>
+</body>
+</html>
