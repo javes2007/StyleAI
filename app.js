@@ -8,7 +8,7 @@ fetch(C.api + '/api/salud').catch(() => {});            // despierta el servidor
 
 // ---- tema y vistas
 function tema(t) { document.documentElement.dataset.tema = t; ls.set('tema', t); }
-tema(ls.get('tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro'));
+tema(ls.get('tema') || 'oscuro');
 $('#btnTema').onclick = () => tema(document.documentElement.dataset.tema === 'oscuro' ? 'claro' : 'oscuro');
 function ver(v) {
   if ((v === 'asesor' || v === 'perfil') && !user) v = 'auth';
